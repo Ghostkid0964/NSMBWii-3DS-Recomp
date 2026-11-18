@@ -179,7 +179,7 @@ static int is_new3ds(void)
     return n;
 }
 
-uint32_t plat_cpu_count(void) { return is_new3ds() ? 2 : 1; }
+uint32_t plat_cpu_count(void) { return 1; }
 
 int plat_gx_thread_start(void (*fn)(void *), void *arg, uint32_t stack_size)
 {
@@ -263,6 +263,7 @@ static int s_fill_buf, s_fill_pos, s_audio_ok = -1;
 
 void plat_audio_submit(const uint8_t *be, uint32_t n)
 {
+    (void)be; (void)n; return; /* DEBUG: audio off */
     if (s_audio_ok < 0) {
         s_audio_ok = 0;
         if (R_FAILED(ndspInit()))
@@ -272,6 +273,8 @@ void plat_audio_submit(const uint8_t *be, uint32_t n)
         ndspChnSetRate(0, 32000.0f);
         ndspChnSetFormat(0, NDSP_FORMAT_STEREO_PCM16);
         s_pcm = linearAlloc(AUDIO_NBUF * AUDIO_BLOCK * 4);
+        rt_log("audio: ndspInit ok, pcm=%p", (void *)s_pcm);
+        if (!s_pcm) { ndspExit(); return; }
         memset(s_wbuf, 0, sizeof s_wbuf);
         for (int i = 0; i < AUDIO_NBUF; i++) {
             s_wbuf[i].data_vaddr = &s_pcm[i * AUDIO_BLOCK * 2];
