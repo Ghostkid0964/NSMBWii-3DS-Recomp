@@ -118,6 +118,7 @@ static void watchdog(void *arg)
         snprintf(buf, sizeof buf, "no frame for 30 s: graphics stage %lu, frames %lu", (unsigned long)g_gfx_stage,
                  (unsigned long)g_progress);
         report_line(buf);
+        rt_log("%s", buf);
         rt_crash_report(report_line);
         report_write("hang.txt");
     }
