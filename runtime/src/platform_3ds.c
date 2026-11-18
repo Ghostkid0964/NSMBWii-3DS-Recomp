@@ -264,10 +264,12 @@ static int s_fill_buf, s_fill_pos, s_audio_ok = -1;
 
 void plat_audio_submit(const uint8_t *be, uint32_t n)
 {
-    (void)be; (void)n; return; /* DEBUG: audio off */
     if (s_audio_ok < 0) {
         s_audio_ok = 0;
-        if (R_FAILED(ndspInit()))
+        rt_log("audio: calling ndspInit");
+        Result nr = ndspInit();
+        rt_log("audio: ndspInit rc=%08lX", (unsigned long)nr);
+        if (R_FAILED(nr))
             return;
         ndspSetOutputMode(NDSP_OUTPUT_STEREO);
         ndspChnSetInterp(0, NDSP_INTERP_LINEAR);
