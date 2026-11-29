@@ -326,6 +326,8 @@ static void ensure_space(uint32_t nverts, uint32_t nidx)
     batch_flush();
     g_gfx_stage = 3;              /* mid-frame split */
     PROF_BEGIN(w);
+    if (s_vpos) GSPGPU_FlushDataCache(s_vbuf, s_vpos * sizeof(CVert));
+    if (s_ipos) GSPGPU_FlushDataCache(s_ibuf, s_ipos * sizeof(u16));
     C3D_FrameEnd(0);
     C3D_FrameBegin(0);
     PROF_END(w, PROF_GPUWAIT);
@@ -1887,6 +1889,8 @@ void gfx_present(void)
         draw_verts(q, 6);
     }
     g_gfx_stage = 9;              /* present */
+    if (s_vpos) GSPGPU_FlushDataCache(s_vbuf, s_vpos * sizeof(CVert));
+    if (s_ipos) GSPGPU_FlushDataCache(s_ibuf, s_ipos * sizeof(u16));
     C3D_FrameEnd(0);
     s_in_frame = 0;
     s_frame++;
