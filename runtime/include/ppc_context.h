@@ -167,7 +167,7 @@ static inline void ppc_dcbz(uint32_t a) { memset(host_ptr(a & ~31u), 0, 32); }
 
 /* Function-entry trace (build with -DRT_TRACE_ENABLED): ring buffer of the last
  * guest functions entered, dumped on fatal errors. */
-#if defined(RT_TRACE_ENABLED) || defined(__3DS__)
+#if defined(RT_TRACE_ENABLED)
 /* on 3DS always: crash reports list the last guest functions entered */
 #define RT_TRACE_RING 1
 extern uint32_t g_trace_ring[1024];
