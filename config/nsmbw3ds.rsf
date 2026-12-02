@@ -159,6 +159,8 @@ AccessControlInfo:
     Backdoor: 123
     KernelSetState: 124
     QueryProcessMemory: 125
+  IORegisterMapping:
+    - 1ff00000-1ff7ffff
   InterruptNumbers:
   ServiceAccessControl:
     - APT:U
