@@ -266,12 +266,12 @@ void plat_audio_submit(const uint8_t *be, uint32_t n)
 {
     if (s_audio_ok < 0) {
         s_audio_ok = 0;
-        s_audio_ok = 0; return; /* BISECT: audio off */
-//        rt_log("audio: calling ndspInit");
-//        Result nr = ndspInit();
-//        rt_log("audio: ndspInit rc=%08lX", (unsigned long)nr);
-//        if (R_FAILED(nr))
-//            return;
+        { FILE *af = fopen("sdmc:/3ds/nsmbw/audio_on", "rb"); if (!af) { rt_log("audio: off (no audio_on flag)"); return; } fclose(af); rt_log("audio: audio_on flag found"); }
+        rt_log("audio: calling ndspInit");
+        Result nr = ndspInit();
+        rt_log("audio: ndspInit rc=%08lX", (unsigned long)nr);
+        if (R_FAILED(nr))
+            return;
         ndspSetOutputMode(NDSP_OUTPUT_STEREO);
         ndspChnSetInterp(0, NDSP_INTERP_LINEAR);
         ndspChnSetRate(0, 32000.0f);
